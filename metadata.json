@@ -1,0 +1,5 @@
+{
+  "name": "ChromaScope Coverage Analyzer",
+  "description": "A precision tool to calculate pixel coverage percentage of foreground elements against a white background. Features instant clipboard pasting and Gemini-powered shape analysis.",
+  "requestFramePermissions": []
+}
