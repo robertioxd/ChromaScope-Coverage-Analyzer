@@ -1,9 +1,9 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { FileUploader } from './components/FileUploader';
 import { processImage, rgbToHex, hexToRgb } from './services/imageProcessing';
-import { AnalysisResult, AnalysisConfig, RGB } from './types';
+import { AnalysisResult, AnalysisConfig } from './types';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts';
-import { Settings2, RefreshCw, Eye, MoveLeft, Sparkles, AlertCircle } from 'lucide-react';
+import { Settings2, RefreshCw, Eye, Sparkles } from 'lucide-react';
 import { GoogleGenAI } from "@google/genai";
 
 const COLORS = ['#3b82f6', '#e2e8f0', '#94a3b8']; // Blue (Target), Slate-200 (White), Slate-400 (Other)
@@ -11,7 +11,7 @@ const COLORS = ['#3b82f6', '#e2e8f0', '#94a3b8']; // Blue (Target), Slate-200 (W
 const App: React.FC = () => {
   const [imageSrc, setImageSrc] = useState<string | null>(null);
   const [result, setResult] = useState<AnalysisResult | null>(null);
-  const [isProcessing, setIsProcessing] = useState(false);
+  // Removed unused isProcessing state
   const [config, setConfig] = useState<AnalysisConfig>({
     whiteThreshold: 220, // Default: pixels brighter than 220 are "white"
     colorTolerance: 20,  // Default: reasonably strict matching for target color
@@ -33,15 +33,12 @@ const App: React.FC = () => {
 
   const runAnalysis = async () => {
     if (!imageSrc) return;
-    setIsProcessing(true);
     try {
         const targetRgb = manualColor ? hexToRgb(manualColor) : undefined;
         const res = await processImage(imageSrc, config, targetRgb);
         setResult(res);
     } catch (error) {
         console.error("Analysis failed", error);
-    } finally {
-        setIsProcessing(false);
     }
   };
 
@@ -309,7 +306,7 @@ const App: React.FC = () => {
                                 paddingAngle={5}
                                 dataKey="value"
                             >
-                                {chartData.map((entry, index) => (
+                                {chartData.map((_entry, index) => (
                                     <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                                 ))}
                             </Pie>
